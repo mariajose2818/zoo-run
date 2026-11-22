@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bby7jiqvm8ma0"]
+
+[ext_resource type="PackedScene" uid="uid://1u6ggvuwfen4" path="res://assets/animales/animal-bee.glb" id="1_16k11"]
+[ext_resource type="Script" uid="uid://cp5pl22qyid7l" path="res://script/jugador.gd" id="1_omvyu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_omvyu"]
+size = Vector3(1.4631348, 1.7078857, 1)
+
+[node name="Jugador" type="CharacterBody3D" unique_id=707962614]
+axis_lock_linear_z = true
+script = ExtResource("1_omvyu")
+
+[node name="Modelo" parent="." unique_id=482333624 instance=ExtResource("1_16k11")]
+transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=191410422]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.030068398, 0.17118323, 0)
+shape = SubResource("BoxShape3D_omvyu")

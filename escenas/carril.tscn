@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://okmipfgd6k10"]
+
+[ext_resource type="Script" uid="uid://r21tqg5g476t" path="res://escenas/carril.gd" id="1_cc0m6"]
+[ext_resource type="PackedScene" uid="uid://b1lkoro4q3agy" path="res://assets/terreno/calles/tile-low.glb" id="1_m8dq3"]
+[ext_resource type="PackedScene" uid="uid://bby7jiqvm8ma0" path="res://escenas/jugador.tscn" id="5_crnut"]
+[ext_resource type="Script" uid="uid://dv2v2i4x0ley1" path="res://script/mundo.gd" id="6_2wgtw"]
+[ext_resource type="Script" uid="uid://4l3fu6f4wdof" path="res://script/capa_parallax.gd" id="6_fhg0o"]
+[ext_resource type="PackedScene" uid="uid://ddns4t8o5j2t2" path="res://assets/terreno/building-a.glb" id="6_hdebx"]
+[ext_resource type="PackedScene" uid="uid://divxjxlxtynkh" path="res://assets/terreno/building-b.glb" id="7_fhg0o"]
+[ext_resource type="PackedScene" uid="uid://ik33hec5d460" path="res://assets/terreno/calles/road-driveway-double.glb" id="7_n3edv"]
+[ext_resource type="PackedScene" uid="uid://d3t3el3y1xwmt" path="res://assets/terreno/building-c.glb" id="8_5v3jc"]
+[ext_resource type="Script" uid="uid://dhxjqjj4i01jy" path="res://script/obstaculos.gd" id="8_6d0mw"]
+[ext_resource type="PackedScene" uid="uid://7jxe33kvj6io" path="res://assets/terreno/building-d.glb" id="9_4h3ku"]
+[ext_resource type="PackedScene" uid="uid://b8wf6q5ra8a8w" path="res://escenas/obstaculo_barra.tscn" id="9_mnky2"]
+[ext_resource type="PackedScene" uid="uid://87hy8ibgj6iv" path="res://escenas/obstaculo_cono.tscn" id="10_hfbme"]
+[ext_resource type="PackedScene" uid="uid://cbe4n678bmosa" path="res://assets/terreno/building-e.glb" id="10_k42t4"]
+[ext_resource type="PackedScene" uid="uid://8bv7w5jar40o" path="res://assets/terreno/building-f.glb" id="11_cnjnt"]
+[ext_resource type="PackedScene" uid="uid://cj3fxg4mcj6f2" path="res://escenas/obstaculo_basura.tscn" id="11_t0iui"]
+[ext_resource type="PackedScene" uid="uid://cxr7a85ig6kds" path="res://escenas/obstaculo_luz_construccion.tscn" id="12_hdebx"]
+[ext_resource type="PackedScene" uid="uid://c5srxm864hg6v" path="res://assets/terreno/building-g.glb" id="12_rfb3m"]
+[ext_resource type="Script" uid="uid://kvvf6csdo1d1" path="res://script/metros.gd" id="13_fhg0o"]
+[ext_resource type="PackedScene" uid="uid://2hgopjl8fn5p" path="res://assets/terreno/building-h.glb" id="13_ulh0t"]
+[ext_resource type="FontFile" uid="uid://c6qbtswr0ia63" path="res://Milany-Regular.otf" id="14_4xde6"]
+[ext_resource type="PackedScene" uid="uid://c454t5toiwn53" path="res://assets/terreno/building-i.glb" id="14_ux8ly"]
+[ext_resource type="PackedScene" uid="uid://b2wnpyv40er0j" path="res://assets/terreno/building-j.glb" id="15_jcse8"]
+[ext_resource type="Script" uid="uid://dpcmomg1f8wal" path="res://escenas/ambiente.gd" id="16_a0l6v"]
+[ext_resource type="PackedScene" uid="uid://cnrwm8e2yre6g" path="res://assets/terreno/building-k.glb" id="16_r6vqk"]
+[ext_resource type="Script" uid="uid://cwbwlkusavqg4" path="res://script/luz_carril.gd" id="26_5v3jc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ql8h"]
+size = Vector3(1.2233887, 1, 1)
+
+[node name="Escena1" type="Node3D" unique_id=2129822454]
+script = ExtResource("1_cc0m6")
+
+[node name="tile-low2" parent="." unique_id=308813362 instance=ExtResource("1_m8dq3")]
+transform = Transform3D(10, 0, 0, 0, 0.041431237, 1.9995708, 0, -1.9995708, 0.041431237, 0.18952787, -0.98841494, -0.5126728)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=327017230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3818364, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1820538596]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 1, 0.8312818, -0.48104054, 0)
+shape = SubResource("BoxShape3D_8ql8h")
+
+[node name="Jugador" parent="." unique_id=1638891304 instance=ExtResource("5_crnut")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=686693975]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.46586654, -2)
+projection = 1
+size = 3.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1537890291]
+transform = Transform3D(-1, 6.181724e-08, -6.181724e-08, 0, 0.70710677, 0.70710677, 8.742278e-08, 0.70710677, -0.70710677, 0, 0.92486024, 0)
+
+[node name="Mundo" type="Node3D" parent="." unique_id=867177095]
+script = ExtResource("6_2wgtw")
+
+[node name="road-driveway-double2" parent="Mundo" unique_id=764479184 instance=ExtResource("7_n3edv")]
+transform = Transform3D(8, 0, 0, 0, 1, 0, 0, 0, 1, 2.184, 0, 0)
+
+[node name="road-driveway-double3" parent="Mundo" unique_id=44538130 instance=ExtResource("7_n3edv")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 1, -1.8101549, 0, 0)
+
+[node name="road-driveway-double4" parent="Mundo" unique_id=1369976014 instance=ExtResource("7_n3edv")]
+transform = Transform3D(8, 0, 0, 0, 1, 0, 0, 0, 1, -1.8101549, 0, 0)
+
+[node name="road-driveway-double5" parent="Mundo" unique_id=1242547856 instance=ExtResource("7_n3edv")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 1, -1.8101549, 0, 0)
+
+[node name="road-driveway-double6" parent="Mundo" unique_id=273507537 instance=ExtResource("7_n3edv")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 1, -1.8101549, 0, 0)
+
+[node name="CapaLejana" type="Node3D" parent="Mundo" unique_id=910132299 node_paths=PackedStringArray("mundo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 12)
+script = ExtResource("6_fhg0o")
+mundo = NodePath("..")
+modelos = Array[PackedScene]([ExtResource("6_hdebx"), ExtResource("7_fhg0o"), ExtResource("8_5v3jc"), ExtResource("9_4h3ku"), ExtResource("10_k42t4")])
+factor = 0.2
+opacidad = 0.7999999999999999
+color_neblina = Color(0.40719014, 0.46436745, 0.50275975, 1)
+
+[node name="CapaMedia" type="Node3D" parent="Mundo" unique_id=1624443486 node_paths=PackedStringArray("mundo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+script = ExtResource("6_fhg0o")
+mundo = NodePath("..")
+modelos = Array[PackedScene]([ExtResource("11_cnjnt"), ExtResource("12_rfb3m"), ExtResource("13_ulh0t"), ExtResource("14_ux8ly"), ExtResource("15_jcse8"), ExtResource("16_r6vqk")])
+factor = 0.2
+opacidad = 0.92
+neblina = 0.05
+
+[node name="building-f2" parent="Mundo/CapaMedia" unique_id=187165037 instance=ExtResource("11_cnjnt")]
+
+[node name="building-g2" parent="Mundo/CapaMedia" unique_id=1336529924 instance=ExtResource("12_rfb3m")]
+
+[node name="building-h2" parent="Mundo/CapaMedia" unique_id=1300517567 instance=ExtResource("13_ulh0t")]
+
+[node name="building-i2" parent="Mundo/CapaMedia" unique_id=2019024962 instance=ExtResource("14_ux8ly")]
+
+[node name="building-j2" parent="Mundo/CapaMedia" unique_id=1086675423 instance=ExtResource("15_jcse8")]
+
+[node name="building-k2" parent="Mundo/CapaMedia" unique_id=890821239 instance=ExtResource("16_r6vqk")]
+
+[node name="Obstaculos" type="Node3D" parent="." unique_id=1154364912 node_paths=PackedStringArray("mundo")]
+script = ExtResource("8_6d0mw")
+obstaculos_escenas = Array[PackedScene]([ExtResource("9_mnky2"), ExtResource("10_hfbme"), ExtResource("11_t0iui"), ExtResource("12_hdebx")])
+mundo = NodePath("../Mundo")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1199967092]
+
+[node name="Metros" type="Label" parent="CanvasLayer" unique_id=1998059805]
+offset_left = 27.0
+offset_top = 25.0
+offset_right = 184.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("14_4xde6")
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("13_fhg0o")
+
+[node name="Ambiente" type="Node" parent="." unique_id=979485588]
+script = ExtResource("16_a0l6v")
+ambiente_noche = 0.6
+luna_noche = 1.0
+
+[node name="LuzCarril" type="Node3D" parent="." unique_id=2019795589]
+script = ExtResource("26_5v3jc")
+energia = 2.5

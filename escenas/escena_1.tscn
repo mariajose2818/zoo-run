@@ -1,0 +1,78 @@
+[gd_scene load_steps=15 format=3 uid="uid://d2i64yf0d2ie5"]
+
+[ext_resource type="PackedScene" uid="uid://b1lkoro4q3agy" path="res://assets/terreno/calles/tile-low.glb" id="1_euylb"]
+[ext_resource type="PackedScene" uid="uid://dp4yckd6sanjw" path="res://assets/terreno/low-detail-building-k.glb" id="2_r320m"]
+[ext_resource type="PackedScene" uid="uid://cpg6jsbifh5j7" path="res://assets/terreno/low-detail-building-l.glb" id="3_s13th"]
+[ext_resource type="PackedScene" uid="uid://di2qhjeahox43" path="res://assets/terreno/low-detail-building-m.glb" id="4_dks33"]
+[ext_resource type="PackedScene" uid="uid://bby7jiqvm8ma0" path="res://escenas/jugador.tscn" id="5_tg5cl"]
+[ext_resource type="Script" uid="uid://dv2v2i4x0ley1" path="res://script/mundo.gd" id="6_ib4en"]
+[ext_resource type="PackedScene" uid="uid://ik33hec5d460" path="res://assets/terreno/calles/road-driveway-double.glb" id="7_8n1tn"]
+[ext_resource type="Script" uid="uid://dhxjqjj4i01jy" path="res://script/obstaculos.gd" id="8_ulsmq"]
+[ext_resource type="PackedScene" uid="uid://b8wf6q5ra8a8w" path="res://escenas/obstaculo_barra.tscn" id="9_t7368"]
+[ext_resource type="PackedScene" uid="uid://87hy8ibgj6iv" path="res://escenas/obstaculo_cono.tscn" id="10_chvuv"]
+[ext_resource type="PackedScene" uid="uid://cj3fxg4mcj6f2" path="res://escenas/obstaculo_basura.tscn" id="11_21uf4"]
+[ext_resource type="Script" uid="uid://kvvf6csdo1d1" path="res://script/metros.gd" id="12_4h7h5"]
+[ext_resource type="PackedScene" uid="uid://cxr7a85ig6kds" path="res://escenas/obstaculo_luz_construccion.tscn" id="12_r320m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ql8h"]
+size = Vector3(1.2233887, 1, 1)
+
+[node name="Escena1" type="Node3D"]
+
+[node name="tile-low2" parent="." instance=ExtResource("1_euylb")]
+transform = Transform3D(6, 0, 0, 0, 0.041431237, 1.9995708, 0, -1.9995708, 0.041431237, 0.60938394, -0.98841494, -0.5126728)
+
+[node name="low-detail-building-k2" parent="." instance=ExtResource("2_r320m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8111675, 0, 0.7297356)
+
+[node name="low-detail-building-l2" parent="." instance=ExtResource("3_s13th")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2688339, 0, 0.76101136)
+
+[node name="low-detail-building-m2" parent="." instance=ExtResource("4_dks33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7054131, -1.1920929e-07, 0.70614123)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3818364, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 1, 0.8312818, -0.48104054, 0)
+shape = SubResource("BoxShape3D_8ql8h")
+
+[node name="Jugador" parent="." instance=ExtResource("5_tg5cl")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.29236254, -2)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-1, 6.181724e-08, -6.181724e-08, 0, 0.70710677, 0.70710677, 8.742278e-08, 0.70710677, -0.70710677, 0, 0.92486024, 0)
+
+[node name="Mundo" type="Node3D" parent="."]
+script = ExtResource("6_ib4en")
+
+[node name="road-driveway-double2" parent="Mundo" instance=ExtResource("7_8n1tn")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 1, 2.184, 0, 0)
+
+[node name="road-driveway-double3" parent="Mundo" instance=ExtResource("7_8n1tn")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 1, -1.8101549, 0, 0)
+
+[node name="road-driveway-double4" parent="Mundo" instance=ExtResource("7_8n1tn")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 1, -1.8101549, 0, 0)
+
+[node name="road-driveway-double5" parent="Mundo" instance=ExtResource("7_8n1tn")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 1, -1.8101549, 0, 0)
+
+[node name="road-driveway-double6" parent="Mundo" instance=ExtResource("7_8n1tn")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 1, -1.8101549, 0, 0)
+
+[node name="Obstaculos" type="Node3D" parent="." node_paths=PackedStringArray("mundo")]
+script = ExtResource("8_ulsmq")
+obstaculos_escenas = Array[PackedScene]([ExtResource("9_t7368"), ExtResource("10_chvuv"), ExtResource("11_21uf4"), ExtResource("12_r320m")])
+mundo = NodePath("../Mundo")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Metros" type="Label" parent="CanvasLayer"]
+offset_right = 157.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 40
+script = ExtResource("12_4h7h5")

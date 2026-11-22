@@ -1,0 +1,10 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+config/dev.cfg
+config/prod.cfg
+
+# Archivos temporales y copias de respaldo
+*.TMP
+*.tmp
+*.blend1

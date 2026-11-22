@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://87hy8ibgj6iv"]
+
+[ext_resource type="Script" uid="uid://dpxeyh5jrxy7o" path="res://script/obstaculo_barra.gd" id="1_5me06"]
+[ext_resource type="PackedScene" uid="uid://cwk78ai8dct5g" path="res://assets/terreno/calles/construction-cone.glb" id="2_nd71y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8cvf5"]
+
+[node name="Obstaculo_cono" type="Area3D"]
+script = ExtResource("1_5me06")
+
+[node name="construction-cone2" parent="." instance=ExtResource("2_nd71y")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.11882019, 0)
+shape = SubResource("BoxShape3D_8cvf5")

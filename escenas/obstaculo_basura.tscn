@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cj3fxg4mcj6f2"]
+
+[ext_resource type="Script" uid="uid://dpxeyh5jrxy7o" path="res://script/obstaculo_barra.gd" id="1_25yrw"]
+[ext_resource type="PackedScene" uid="uid://cxge8n1qdmk4e" path="res://assets/terreno/calles/dumpster.glb" id="2_xjdfg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8cvf5"]
+
+[node name="Obstaculo_basura" type="Area3D"]
+script = ExtResource("1_25yrw")
+
+[node name="dumpster2" parent="." instance=ExtResource("2_xjdfg")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.4, 0, 0, 0, 0.6, 0, 0.20679566, 0)
+shape = SubResource("BoxShape3D_8cvf5")

@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxr7a85ig6kds"]
+
+[ext_resource type="Script" uid="uid://dpxeyh5jrxy7o" path="res://script/obstaculo_barra.gd" id="1_hga37"]
+[ext_resource type="PackedScene" uid="uid://cmn42qryeeqxg" path="res://assets/terreno/calles/construction-light.glb" id="2_et0c0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8cvf5"]
+
+[node name="Obstaculo_luzConstruccion" type="Area3D"]
+script = ExtResource("1_hga37")
+
+[node name="construction-light2" parent="." instance=ExtResource("2_et0c0")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.23, 0, 0, 0, 0.5, 0, 0, 0, 0.23, 0, 0.40070403, 0)
+shape = SubResource("BoxShape3D_8cvf5")

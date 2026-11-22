@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://bcuua6a2ta38c"]
+
+[ext_resource type="Texture2D" uid="uid://blsx8ykptp74p" path="res://assets/imagenes/PantallaMenu.png" id="1_4gv4q"]
+[ext_resource type="Script" uid="uid://c64pl62g6kxn7" path="res://escenas/menu.gd" id="1_i5l0x"]
+[ext_resource type="Script" uid="uid://by0bf2468fqga" path="res://script/animales.gd" id="2_8jdmi"]
+[ext_resource type="PackedScene" uid="uid://dnp2oblqd1ufi" path="res://assets/animales/animal-cat.glb" id="3_i5l0x"]
+[ext_resource type="Script" uid="uid://ydrcfakh1h3m" path="res://assets/animales/animal_cat.gd" id="4_6m0pt"]
+[ext_resource type="PackedScene" uid="uid://cigwqpl8ri3nb" path="res://assets/animales/animal-penguin.glb" id="5_builu"]
+[ext_resource type="PackedScene" uid="uid://42we34n8uvel" path="res://assets/animales/animal-pig.glb" id="6_20bhr"]
+[ext_resource type="PackedScene" uid="uid://1u6ggvuwfen4" path="res://assets/animales/animal-bee.glb" id="7_lji1a"]
+[ext_resource type="PackedScene" uid="uid://d2jofh4rhx388" path="res://assets/animales/animal-cow.glb" id="8_11hni"]
+[ext_resource type="Texture2D" uid="uid://dskdu53xbhhas" path="res://assets/ui/boton/play.png" id="9_lemrg"]
+[ext_resource type="Texture2D" uid="uid://d0dchc61yt1rq" path="res://assets/ui/boton/play2 (2).png" id="11_lji1a"]
+[ext_resource type="Texture2D" uid="uid://c70jv237v5cpk" path="res://assets/imagenes/3-removebg-preview (2).png" id="12_lji1a"]
+[ext_resource type="Texture2D" uid="uid://mvgkjemba0mq" path="res://assets/imagenes/4-removebg-preview (2).png" id="13_11hni"]
+[ext_resource type="Texture2D" uid="uid://0kbg5g3yv5c1" path="res://assets/imagenes/3-removebg-preview (1).png" id="14_xxdvs"]
+[ext_resource type="Texture2D" uid="uid://c2qednq7yyvjo" path="res://assets/imagenes/4-removebg-preview (1).png" id="15_l313t"]
+
+[node name="Menu" type="Control" unique_id=1849912415]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1150.0
+offset_bottom = 642.0
+script = ExtResource("1_i5l0x")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=242548781]
+layout_mode = 0
+offset_right = 1155.5555
+offset_bottom = 650.0
+texture = ExtResource("1_4gv4q")
+expand_mode = 3
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1577828541]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.016
+offset_right = 10.0
+offset_bottom = -0.2720337
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=550056641]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1160, 652)
+render_target_update_mode = 4
+
+[node name="Animales" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1704249896]
+script = ExtResource("2_8jdmi")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Animales" unique_id=1639828203]
+transform = Transform3D(1, 0, 0, 0, 1, 0.00010471976, 0, -0.00010471976, 1, 0, 1.979, 2.657)
+projection = 1
+fov = 89.46259
+size = 12.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport/Animales" unique_id=1467825765]
+transform = Transform3D(1, 0, 0, 0, 0.9309284, 0.36520174, 0, -0.36520174, 0.9309284, -0.47951317, -1.1071482, 4.2335486)
+
+[node name="animal-cat2" parent="SubViewportContainer/SubViewport/Animales" unique_id=760155440 instance=ExtResource("3_i5l0x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -2.22, 0)
+script = ExtResource("4_6m0pt")
+
+[node name="body" parent="SubViewportContainer/SubViewport/Animales/animal-cat2/animal-cat/root" parent_id_path=PackedInt32Array(760155440, 1606431648) index="0" unique_id=1956273513]
+transform = Transform3D(0.98329026, -0.16887508, -0.06798176, 0.16926667, 0.9855703, -4.656613e-10, 0.0670008, -0.0115070455, 0.99768656, 1.5731821e-08, 0.18610924, -3.8083503e-08)
+
+[node name="tail" parent="SubViewportContainer/SubViewport/Animales/animal-cat2/animal-cat/root/body" index="1" unique_id=1877476162]
+transform = Transform3D(0.95932144, 0.28231612, 0, -0.28231612, 0.95932144, 0, 0, 0, 1, 0, 0.6375, -0.5483935)
+
+[node name="animal-penguin2" parent="SubViewportContainer/SubViewport/Animales" unique_id=877934741 instance=ExtResource("5_builu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -2.22, 0.031)
+
+[node name="animal-pig2" parent="SubViewportContainer/SubViewport/Animales" unique_id=1657836255 instance=ExtResource("6_20bhr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.22, 0)
+
+[node name="animal-bee2" parent="SubViewportContainer/SubViewport/Animales" unique_id=1270507034 instance=ExtResource("7_lji1a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -2.22, 0.017)
+
+[node name="animal-cow2" parent="SubViewportContainer/SubViewport/Animales" unique_id=1571465259 instance=ExtResource("8_11hni")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -2.22, 0)
+
+[node name="btnPlay" type="TextureButton" parent="." unique_id=162755167]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 446.0
+offset_top = 281.0
+offset_right = 1299.0
+offset_bottom = 573.0
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("9_lemrg")
+texture_pressed = ExtResource("11_lji1a")
+stretch_mode = 0
+
+[node name="Opciones" type="VBoxContainer" parent="." unique_id=345215184]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 202.0
+offset_top = 281.0
+offset_right = 949.0
+offset_bottom = 590.0
+
+[node name="Boton1" type="TextureButton" parent="Opciones" unique_id=1684322206]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 90)
+layout_mode = 2
+texture_normal = ExtResource("12_lji1a")
+texture_pressed = ExtResource("13_11hni")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Boton2" type="TextureButton" parent="Opciones" unique_id=1482095934]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 90)
+layout_mode = 2
+texture_normal = ExtResource("14_xxdvs")
+texture_pressed = ExtResource("15_l313t")
+ignore_texture_size = true
+stretch_mode = 5
+
+[editable path="SubViewportContainer/SubViewport/Animales/animal-cat2"]
