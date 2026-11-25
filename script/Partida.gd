@@ -1,5 +1,6 @@
 extends Node
 
+const BONO_RESCATE := 50
 var modo := 1                                   # 1 o 2 jugadores
 var nombres := ["Jugador 1", "Jugador 2"]
 var animales := ["gato", "gato"]                # luego los elige cada jugador

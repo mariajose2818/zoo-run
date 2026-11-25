@@ -1,5 +1,6 @@
 extends Node3D
 
+const VELOCIDAD_MAX := 10.0
 @export var direccion := 1.0       # 1 o -1, como lo tenías
 @export var largo_tramo := 4.0     # tu largo real de tramo
 
@@ -15,7 +16,7 @@ func _ready():
 
 func _process(delta):
 	if activo:
-		velocidad = min(5.0 + 0.5 * (distancia / 100.0), 12.0)
+		velocidad = min(5.0 + 0.5 * (distancia / 100.0), VELOCIDAD_MAX)
 		distancia += velocidad * delta
 
 	var n = get_child_count()
