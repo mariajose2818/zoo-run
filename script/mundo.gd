@@ -1,6 +1,6 @@
 extends Node3D
 
-const VELOCIDAD_MAX := 12.0
+const VELOCIDAD_MAX := 10.0
 @export var direccion := 1.0       # 1 o -1, como lo tenías
 @export var largo_tramo := 4.0     # tu largo real de tramo
 

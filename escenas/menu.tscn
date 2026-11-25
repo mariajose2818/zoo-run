@@ -60,10 +60,10 @@ transform = Transform3D(1, 0, 0, 0, 0.9309284, 0.36520174, 0, -0.36520174, 0.930
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -2.22, 0)
 script = ExtResource("4_6m0pt")
 
-[node name="body" parent="SubViewportContainer/SubViewport/Animales/animal-cat2/animal-cat/root" parent_id_path=PackedInt32Array(760155440, 1606431648) index="0" unique_id=1956273513]
+[node name="body" parent="SubViewportContainer/SubViewport/Animales/animal-cat2/animal-cat/root" parent_id_path=PackedInt32Array(760155440, 2117841040) index="0" unique_id=898820893]
 transform = Transform3D(0.98329026, -0.16887508, -0.06798176, 0.16926667, 0.9855703, -4.656613e-10, 0.0670008, -0.0115070455, 0.99768656, 1.5731821e-08, 0.18610924, -3.8083503e-08)
 
-[node name="tail" parent="SubViewportContainer/SubViewport/Animales/animal-cat2/animal-cat/root/body" index="1" unique_id=1877476162]
+[node name="tail" parent="SubViewportContainer/SubViewport/Animales/animal-cat2/animal-cat/root/body" index="1" unique_id=83197838]
 transform = Transform3D(0.95932144, 0.28231612, 0, -0.28231612, 0.95932144, 0, 0, 0, 1, 0, 0.6375, -0.5483935)
 
 [node name="animal-penguin2" parent="SubViewportContainer/SubViewport/Animales" unique_id=877934741 instance=ExtResource("5_builu")]
