@@ -1,10 +1,39 @@
-# Godot 4+ specific ignores
+# ============================================================
+# Zoo Run - Godot 4.7.x
+# ============================================================
+
+# --- Godot 4: caché del editor y archivos generados ---
 .godot/
+*.translation
 /android/
+
+# --- Exportaciones (ejecutables y paquetes) ---
+build/
+export/
+exports/
+*.exe
+*.pck
+*.apk
+*.aab
+
+# --- SECRETOS: nunca se suben ---
 config/dev.cfg
 config/prod.cfg
+*.secret.cfg
+.env
+.env.*
+!.env.example
 
-# Archivos temporales y copias de respaldo
-*.TMP
+# Se publica solo la plantilla con valores vacíos:
+!config/ejemplo.cfg
+
+# --- Sistema operativo y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
 *.tmp
-*.blend1
+*.bak
+*~
+.vscode/
+.idea/
+*.swp
