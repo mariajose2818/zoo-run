@@ -32,7 +32,7 @@ Todos los integrantes deben usar la misma versión de Godot (4.7.2) para evitar 
 1. **Instala Godot 4.7.2** desde [godotengine.org](https://godotengine.org/download/archive/). Descarga la versión estándar y descomprímela (no requiere instalación).
 2. **Descarga el proyecto.** Con Git:
    ```bash
-   git clone https://github.com/<usuario>/zoo-run.git
+   git clone https://github.com/mariajose2818/zoo-run.git
    ```
    Con GitHub Desktop: **File → Clone repository → URL** y pega la dirección del repositorio.
 3. **Configura la nube** siguiendo la sección siguiente. Sin este paso el juego abre, pero no puede guardar ni mostrar el ranking.
