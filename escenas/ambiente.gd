@@ -4,8 +4,8 @@ extends Node
 @export var luz: DirectionalLight3D
 @export var meta_metros := 3000.0
 @export var usar_brillo := true            # glow: las lámparas se ven luminosas
-@export var ambiente_noche := 0.18         # luz general de noche (sube si todo se ve negro)
-@export var luna_noche := 0.25             # fuerza de la luz direccional de noche
+@export var ambiente_noche := 0.6         # luz general de noche (sube si todo se ve negro)
+@export var luna_noche := 1             # fuerza de la luz direccional de noche
 
 # [color arriba, color horizonte]
 const FASES = [
