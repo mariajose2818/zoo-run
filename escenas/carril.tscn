@@ -44,6 +44,7 @@ transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 1, 0.8312818, -0.48104054, 0)
 shape = SubResource("BoxShape3D_8ql8h")
 
 [node name="Jugador" parent="." unique_id=1638891304 instance=ExtResource("5_crnut")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7686626, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=686693975]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.46586654, -2)
@@ -76,8 +77,11 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 12)
 script = ExtResource("6_fhg0o")
 mundo = NodePath("..")
 modelos = Array[PackedScene]([ExtResource("6_hdebx"), ExtResource("7_fhg0o"), ExtResource("8_5v3jc"), ExtResource("9_4h3ku"), ExtResource("10_k42t4")])
-factor = 0.2
+factor = 0.1
+depurar_pop = true
 opacidad = 0.7999999999999999
+oscuridad = 0.7
+neblina = 0.24
 color_neblina = Color(0.40719014, 0.46436745, 0.50275975, 1)
 
 [node name="CapaMedia" type="Node3D" parent="Mundo" unique_id=1624443486 node_paths=PackedStringArray("mundo")]
@@ -85,7 +89,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
 script = ExtResource("6_fhg0o")
 mundo = NodePath("..")
 modelos = Array[PackedScene]([ExtResource("11_cnjnt"), ExtResource("12_rfb3m"), ExtResource("13_ulh0t"), ExtResource("14_ux8ly"), ExtResource("15_jcse8"), ExtResource("16_r6vqk")])
-factor = 0.2
+factor = 0.4
+depurar_pop = true
 opacidad = 0.92
 neblina = 0.05
 
