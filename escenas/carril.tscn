@@ -77,11 +77,9 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 12)
 script = ExtResource("6_fhg0o")
 mundo = NodePath("..")
 modelos = Array[PackedScene]([ExtResource("6_hdebx"), ExtResource("7_fhg0o"), ExtResource("8_5v3jc"), ExtResource("9_4h3ku"), ExtResource("10_k42t4")])
-factor = 0.1
+factor = 0.2
 depurar_pop = true
 opacidad = 0.7999999999999999
-oscuridad = 0.7
-neblina = 0.24
 color_neblina = Color(0.40719014, 0.46436745, 0.50275975, 1)
 
 [node name="CapaMedia" type="Node3D" parent="Mundo" unique_id=1624443486 node_paths=PackedStringArray("mundo")]
