@@ -4,6 +4,7 @@ signal jugador_murio(id)
 
 var accion_salto := "saltar_j1"
 var jugador_id := 0
+@export var radio_limpieza := 3.0   # al revivir, se quitan los obstáculos a esta distancia del jugador
 
 func _ready():
 	var j = $Jugador
@@ -17,3 +18,10 @@ func _ready():
 	$LuzCarril.preparar([$Mundo, $Jugador, $Obstaculos])
 	$Obstaculos.child_entered_tree.connect($LuzCarril.marcar)
 	j.poner_animal(Partida.animales[jugador_id])
+
+func revivir():
+	for o in $Obstaculos.get_children():
+		if absf(o.global_position.x - $Jugador.global_position.x) < radio_limpieza:
+			o.queue_free()
+	$Mundo.reanudar()
+	$Jugador.revivir()

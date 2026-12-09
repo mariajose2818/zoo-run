@@ -33,18 +33,15 @@ func _process(delta):
 		tramo.position.x += velocidad * direccion * delta
 		if tramo.position.x > mitad:
 			tramo.position.x -= total
-			_revisar_pop(tramo)
+			
 		elif tramo.position.x < -mitad:
 			tramo.position.x += total
-			_revisar_pop(tramo)
+			
 
 func detener():
 	activo = false
 	velocidad = 0.0
 	
-func _revisar_pop(tramo: Node3D):
-	var cam := get_viewport().get_camera_3d()
-	var x := tramo.position.x - signf(tramo.position.x) * largo_tramo / 2.0
-	var punto := Vector3(x, tramo.position.y, tramo.position.z)
-	if cam and cam.is_position_in_frustum(to_global(punto)):
-		print("POP en tramo ", tramo.name, " (x=", tramo.position.x, ")")
+func reanudar():
+	activo = true
+	

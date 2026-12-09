@@ -7,6 +7,10 @@ var vivos := 0
 var activa := false
 var tiempo := 0.0
 
+@export var metros_revivir := 300.0   # cada cuántos metros hay una marca de revivir (2 jugadores)
+var marcas := [0, 0]                  # última marca cruzada por cada jugador
+var muertos := [false, false]
+
 func _ready():
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	$VBoxContainer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -26,10 +30,13 @@ func _ready():
 		%ContenedorJ2.visible = false
 	vivos = Partida.modo
 	activa = true
+	
 
 func _process(delta):
 	if activa:
-		tiempo += delta      # se detiene solo con la pausa
+		tiempo += delta   
+	if Partida.modo == 2:
+		_revisar_revivir()   # se detiene solo con la pausa
 
 func _crear_carril(vp: SubViewport, accion: String, id: int):
 	var c = carril_escena.instantiate()
@@ -39,7 +46,28 @@ func _crear_carril(vp: SubViewport, accion: String, id: int):
 	carriles.append(c)
 	c.jugador_murio.connect(_on_murio)
 
+func _revisar_revivir():
+	if carriles.size() < 2:
+		return
+	for i in 2:
+		if muertos[i]:
+			continue
+		var marca = int(carriles[i].get_node("Mundo").distancia / metros_revivir)
+		if marca > marcas[i]:
+			marcas[i] = marca
+			if muertos[1 - i]:
+				_revivir(1 - i, i)
+
+
+
+func _revivir(id: int, rescatador: int):
+	muertos[id] = false
+	vivos += 1
+	Partida.bonos[rescatador] += Partida.BONO_RESCATE
+	carriles[id].revivir()
+
 func _on_murio(id):
+	muertos[id] = true
 	Partida.distancias[id] = carriles[id].get_node("Mundo").distancia
 	vivos -= 1
 	if vivos <= 0:
