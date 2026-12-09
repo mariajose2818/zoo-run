@@ -8,6 +8,7 @@ const FUERZA_SALTO = 9.0
 var accion := "saltar_j1"
 var mundo: Node3D
 var vivo := true
+var gracia := 0.0          # segundos de invulnerabilidad tras revivir
 var anim: AnimationPlayer
 
 func _ready():
@@ -48,6 +49,10 @@ func poner_animal(clave: String):
 	_buscar_anim()
 
 func _physics_process(delta):
+	if gracia > 0.0:
+		gracia -= delta
+		visible = gracia <= 0.0 or int(gracia * 10.0) % 2 == 0   # parpadea mientras es invulnerable
+	
 	if not is_on_floor():
 		velocity.y -= GRAVEDAD * delta
 
@@ -57,7 +62,7 @@ func _physics_process(delta):
 	move_and_slide()
 
 func morir():
-	if not vivo:
+	if not vivo or gracia > 0.0:
 		return
 	vivo = false
 	if anim:
@@ -65,3 +70,12 @@ func morir():
 	if mundo:
 		mundo.detener()
 	murio.emit()
+	
+func revivir(segundos := 2.0):
+	if vivo:
+		return
+	vivo = true
+	velocity = Vector3.ZERO
+	gracia = segundos
+	if anim:
+		anim.play()      # reanuda la animación de correr
